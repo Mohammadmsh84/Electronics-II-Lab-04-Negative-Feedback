@@ -1,0 +1,70 @@
+LTspice 24.1.5 for Windows
+Circuit: OL_TRAN.net
+Start Time: Tue Nov 24 20:00:14 2026
+    --- Expanded Netlist ---
+.temp 27
+
+.options plotwinsize=0 numdgt=8
+
+VCC VCC 0 DC=12
+V1 IN 0 SINE=(0,9.999999999999999e-05,10000) AC=(1)
+Ri IN PORT R=50
+C4 PORT B1 CAPACITANCE=9.999999999999999e-06
+Q1 NC1 B1 E1 0 Q2N3904 
+R7 VCC B1 R=120000
+R8 B1 0 R=22000
+R2 E1 EX1 R=47
+R10 EX1 0 R=1000
+Q2 NC2 B2 E2 0 Q2N3904 
+R5 VCC B2 R=100000
+R6 B2 0 R=18000
+R4 VCC NC2 R=2200
+R3 E2 0 R=470
+C5 NC2 OUT CAPACITANCE=2.2e-05
+R1 VCC NC1 R=5600
+C2 EX1 0 CAPACITANCE=0.00021999999999999998
+C3 NC1 B2 CAPACITANCE=2.2e-05
+C1 E2 0 CAPACITANCE=0.00021999999999999998
+Rref OUT 0 R=1000000000
+.model Q2N3904 NPN(IS=1e-14 VAF=100 BF=100 IKF=0.4 XTB=1.5 BR=4 CJC=4e-12 CJE=8e-12 RB=20 RC=0.1 RE=0.1 TR=2.5000000000000004e-07 TF=3.5e-10 ITF=1 VTF=2 XTF=3)
+
+* .four
+.four 10000 10 10 v(out)
+.end
+
+Options: plotwinsize=0 numdgt=8
+solver = Normal
+Maximum thread count: 20
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration for .op point succeeded.
+Total elapsed time: 1.174 seconds.
+
+Files loaded:
+OL_TRAN.net
+standard.bjt
+2N3904_Edu.lib
+
+Measurement "Vmax" FAIL'ed
+Measurement "Vmin" FAIL'ed
+Measurement "Vpp" FAIL'ed
+Fourier components of  V(OUT)
+N-Period=10
+DC component:-3.759e-05
+
+Harmonic	Frequency	 Fourier 	Normalized	 Phase  	Normalized
+ Number 	  [Hz]   	Component	 Component	[degree]	Phase [deg]
+    1   	 1.000e+04	 2.173e-01	 1.000e+00	   91.16°	    0.00°
+    2   	 2.000e+04	 5.142e-04	 2.367e-03	    6.69°	  -84.47°
+    3   	 3.000e+04	 1.038e-05	 4.779e-05	   93.43°	    2.27°
+    4   	 4.000e+04	 1.108e-07	 5.099e-07	 -171.92°	 -263.07°
+    5   	 5.000e+04	 4.583e-09	 2.110e-08	  -80.77°	 -171.92°
+    6   	 6.000e+04	 3.213e-09	 1.479e-08	  -85.22°	 -176.37°
+    7   	 7.000e+04	 2.374e-09	 1.093e-08	  -95.47°	 -186.63°
+    8   	 8.000e+04	 1.748e-09	 8.048e-09	  -94.84°	 -186.00°
+    9   	 9.000e+04	 1.386e-09	 6.381e-09	  -87.43°	 -178.59°
+   10   	 1.000e+05	 1.723e-09	 7.929e-09	  -85.46°	 -176.61°
+Partial Harmonic Distortion: 0.236707%
+Total Harmonic Distortion:   0.236705%
+

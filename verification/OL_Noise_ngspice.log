@@ -1,0 +1,16 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * ol_noise
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 801
+
+No. of Data Rows : 1
+ASCII raw file "/workspace/scratch/af634b2fd1b6/work/runs/OL_noise.raw"
+ngspice-44.2 done
+Warning: can't find the initialization file spinit.

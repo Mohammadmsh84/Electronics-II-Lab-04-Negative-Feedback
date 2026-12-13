@@ -1,0 +1,13 @@
+{
+  "schematics": 24,
+  "ASC_CIR_connectivity": "all symbol pins, nodes and values match",
+  "PDF_pages": 19,
+  "PDF_missing_glyphs": false,
+  "PDF_overfull_boxes": false,
+  "simulation_engine": "NGspice 44.2",
+  "native_LTspice_execution": "not available; native ASC/CIR files supplied",
+  "feedback_resistance_ohms": 10000,
+  "Beta_model_BF": 100,
+  "font": "Arad Regular and Bold, embedded in PDF and included as TTF",
+  "images": "13 deliberately empty screenshot slots, with instructions"
+}

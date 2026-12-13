@@ -1,0 +1,33 @@
+* OL_VCC
+VCC VCC 0 {VSUP}
+V1 IN 0 SINE(0 {AIN} {FREQ}) AC 1
+Ri IN PORT 50
+C4 PORT B1 10u
+Q1 NC1 B1 E1 Q2N3904
+R7 VCC B1 120k
+R8 B1 0 22k
+R1 VCC NC1 5.6k
+R2 E1 EX1 47
+R10 EX1 0 1k
+C2 EX1 0 220u
+C3 NC1 B2 22u
+Q2 NC2 B2 E2 Q2N3904
+R5 VCC B2 100k
+R6 B2 0 18k
+R4 VCC NC2 2.2k
+R3 E2 0 470
+C1 E2 0 220u
+C5 NC2 OUT 22u
+Rref OUT 0 1G
+.param VSUP=12 RF=10k AIN=100u FREQ=10k BETA=100
+.include 2N3904_Edu.lib
+.temp 27
+.options plotwinsize=0 numdgt=8
+.ac dec 160 0.1 1G
+.meas AC Av10k FIND mag(V(OUT)/V(IN)) AT 10k
+.meas AC AvBase10k FIND mag(V(OUT)/V(B1)) AT 10k
+.meas AC Rin10k FIND mag(V(PORT)/(-I(V1))) AT 10k
+.meas AC fH WHEN mag(V(OUT)/V(IN))=Av10k/sqrt(2) FALL=1
+.meas AC fL WHEN mag(V(OUT)/V(IN))=Av10k/sqrt(2) RISE=1
+.step param VSUP list 12 10 8 6 5 4
+.end

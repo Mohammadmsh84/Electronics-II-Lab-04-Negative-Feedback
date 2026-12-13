@@ -1,0 +1,339 @@
+[
+  {
+    "name": "01_OpenLoop_AC",
+    "feedback": false,
+    "kind": "ac",
+    "params": {
+      "VSUP": "12",
+      "RF": "10k",
+      "AIN": "100u",
+      "FREQ": "10k",
+      "BETA": "100"
+    },
+    "step": null,
+    "loop": false
+  },
+  {
+    "name": "02_Feedback_AC",
+    "feedback": true,
+    "kind": "ac",
+    "params": {
+      "VSUP": "12",
+      "RF": "10k",
+      "AIN": "10m",
+      "FREQ": "10k",
+      "BETA": "100"
+    },
+    "step": null,
+    "loop": false
+  },
+  {
+    "name": "03_LoadedOpenLoop_MIDBAND",
+    "feedback": false,
+    "kind": "ac",
+    "params": {
+      "VSUP": "12",
+      "RF": "10k",
+      "AIN": "100u",
+      "FREQ": "10k",
+      "BETA": "100"
+    },
+    "step": null,
+    "loop": false
+  },
+  {
+    "name": "OL_OP",
+    "feedback": false,
+    "kind": "op",
+    "params": {
+      "VSUP": "12",
+      "RF": "10k",
+      "AIN": "100u",
+      "FREQ": "10k",
+      "BETA": "100"
+    },
+    "step": null,
+    "loop": false
+  },
+  {
+    "name": "OL_RIN",
+    "feedback": false,
+    "kind": "rin",
+    "params": {
+      "VSUP": "12",
+      "RF": "10k",
+      "AIN": "100u",
+      "FREQ": "10k",
+      "BETA": "100"
+    },
+    "step": null,
+    "loop": false
+  },
+  {
+    "name": "OL_ROUT",
+    "feedback": false,
+    "kind": "rout",
+    "params": {
+      "VSUP": "12",
+      "RF": "10k",
+      "AIN": "100u",
+      "FREQ": "10k",
+      "BETA": "100"
+    },
+    "step": null,
+    "loop": false
+  },
+  {
+    "name": "OL_TRAN",
+    "feedback": false,
+    "kind": "tran",
+    "params": {
+      "VSUP": "12",
+      "RF": "10k",
+      "AIN": "100u",
+      "FREQ": "10k",
+      "BETA": "100"
+    },
+    "step": null,
+    "loop": false
+  },
+  {
+    "name": "OL_SWING",
+    "feedback": false,
+    "kind": "swing",
+    "params": {
+      "VSUP": "12",
+      "RF": "10k",
+      "AIN": "100u",
+      "FREQ": "10k",
+      "BETA": "100"
+    },
+    "step": ".step param AIN list 25u 50u 100u 200u 400u 412.109375u 425u 500u 1m 2m 5m 10m",
+    "loop": false
+  },
+  {
+    "name": "OL_VCC",
+    "feedback": false,
+    "kind": "vcc",
+    "params": {
+      "VSUP": "12",
+      "RF": "10k",
+      "AIN": "100u",
+      "FREQ": "10k",
+      "BETA": "100"
+    },
+    "step": ".step param VSUP list 12 10 8 6 5 4",
+    "loop": false
+  },
+  {
+    "name": "OL_NOISE",
+    "feedback": false,
+    "kind": "noise",
+    "params": {
+      "VSUP": "12",
+      "RF": "10k",
+      "AIN": "100u",
+      "FREQ": "10k",
+      "BETA": "100"
+    },
+    "step": null,
+    "loop": false
+  },
+  {
+    "name": "FB_OP",
+    "feedback": true,
+    "kind": "op",
+    "params": {
+      "VSUP": "12",
+      "RF": "10k",
+      "AIN": "10m",
+      "FREQ": "10k",
+      "BETA": "100"
+    },
+    "step": null,
+    "loop": false
+  },
+  {
+    "name": "FB_RIN",
+    "feedback": true,
+    "kind": "rin",
+    "params": {
+      "VSUP": "12",
+      "RF": "10k",
+      "AIN": "10m",
+      "FREQ": "10k",
+      "BETA": "100"
+    },
+    "step": null,
+    "loop": false
+  },
+  {
+    "name": "FB_ROUT",
+    "feedback": true,
+    "kind": "rout",
+    "params": {
+      "VSUP": "12",
+      "RF": "10k",
+      "AIN": "10m",
+      "FREQ": "10k",
+      "BETA": "100"
+    },
+    "step": null,
+    "loop": false
+  },
+  {
+    "name": "FB_TRAN",
+    "feedback": true,
+    "kind": "tran",
+    "params": {
+      "VSUP": "12",
+      "RF": "10k",
+      "AIN": "10m",
+      "FREQ": "10k",
+      "BETA": "100"
+    },
+    "step": null,
+    "loop": false
+  },
+  {
+    "name": "FB_SWING",
+    "feedback": true,
+    "kind": "swing",
+    "params": {
+      "VSUP": "12",
+      "RF": "10k",
+      "AIN": "10m",
+      "FREQ": "10k",
+      "BETA": "100"
+    },
+    "step": ".step param AIN list 100u 500u 1m 2m 5m 10m 15m 15.9375m 16m 20m 30m 50m 100m",
+    "loop": false
+  },
+  {
+    "name": "FB_VCC",
+    "feedback": true,
+    "kind": "vcc",
+    "params": {
+      "VSUP": "12",
+      "RF": "10k",
+      "AIN": "10m",
+      "FREQ": "10k",
+      "BETA": "100"
+    },
+    "step": ".step param VSUP list 12 10 8 6 5 4",
+    "loop": false
+  },
+  {
+    "name": "FB_NOISE",
+    "feedback": true,
+    "kind": "noise",
+    "params": {
+      "VSUP": "12",
+      "RF": "10k",
+      "AIN": "10m",
+      "FREQ": "10k",
+      "BETA": "100"
+    },
+    "step": null,
+    "loop": false
+  },
+  {
+    "name": "FB_RF_SWEEP",
+    "feedback": true,
+    "kind": "rf",
+    "params": {
+      "VSUP": "12",
+      "RF": "10k",
+      "AIN": "10m",
+      "FREQ": "10k",
+      "BETA": "100"
+    },
+    "step": ".step param RF list 47k 22k 10k 4.7k 2.2k 1k 470 100 10",
+    "loop": false
+  },
+  {
+    "name": "FB_ROUT_RF_SWEEP",
+    "feedback": true,
+    "kind": "rout",
+    "params": {
+      "VSUP": "12",
+      "RF": "10k",
+      "AIN": "10m",
+      "FREQ": "10k",
+      "BETA": "100"
+    },
+    "step": ".step param RF list 47k 22k 10k 4.7k 2.2k 1k 470 100 10",
+    "loop": false
+  },
+  {
+    "name": "FB_LOOP_GAIN",
+    "feedback": true,
+    "kind": "ac",
+    "params": {
+      "VSUP": "12",
+      "RF": "10k",
+      "AIN": "10m",
+      "FREQ": "10k",
+      "BETA": "100",
+      "VCTRLDC": "1.031995181435117"
+    },
+    "step": ".step param RF list 47k 22k 10k 4.7k 2.2k 1k 470 100 10",
+    "loop": true
+  },
+  {
+    "name": "FB_RF_SQUARE",
+    "feedback": true,
+    "kind": "square",
+    "params": {
+      "VSUP": "12",
+      "RF": "10k",
+      "AIN": "100u",
+      "FREQ": "10k",
+      "BETA": "100"
+    },
+    "step": ".step param RF list 47k 10k 2.2k 470 100 10",
+    "loop": false
+  },
+  {
+    "name": "FB_OP_RF_SWEEP",
+    "feedback": true,
+    "kind": "op",
+    "params": {
+      "VSUP": "12",
+      "RF": "10k",
+      "AIN": "10m",
+      "FREQ": "10k",
+      "BETA": "100"
+    },
+    "step": ".step param RF list 47k 22k 10k 4.7k 2.2k 1k 470 100 10",
+    "loop": false
+  },
+  {
+    "name": "OL_OP_VCC_SWEEP",
+    "feedback": false,
+    "kind": "op",
+    "params": {
+      "VSUP": "12",
+      "RF": "10k",
+      "AIN": "100u",
+      "FREQ": "10k",
+      "BETA": "100"
+    },
+    "step": ".step param VSUP list 12 10 8 6 5 4",
+    "loop": false
+  },
+  {
+    "name": "FB_OP_VCC_SWEEP",
+    "feedback": true,
+    "kind": "op",
+    "params": {
+      "VSUP": "12",
+      "RF": "10k",
+      "AIN": "10m",
+      "FREQ": "10k",
+      "BETA": "100"
+    },
+    "step": ".step param VSUP list 12 10 8 6 5 4",
+    "loop": false
+  }
+]

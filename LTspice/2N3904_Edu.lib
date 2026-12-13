@@ -1,0 +1,6 @@
+* Educational 2N3904 model: BF=100 for the assigned hand calculation.
+* The capacitances and transit-time parameters follow the common LTspice
+* 2N3904 model; BF is explicitly overridden to 100. Not a fitted specimen.
+.model Q2N3904 NPN(IS=1e-14 VAF=100 BF={BETA} IKF=0.4 XTB=1.5 BR=4
++ CJC=4p CJE=8p RB=20 RC=0.1 RE=0.1 TR=250n TF=350p
++ ITF=1 VTF=2 XTF=3)

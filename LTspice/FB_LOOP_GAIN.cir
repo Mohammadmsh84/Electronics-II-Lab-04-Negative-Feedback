@@ -1,0 +1,40 @@
+* FB_LOOP_GAIN
+VCC VCC 0 {VSUP}
+V1 IN 0 DC 0 AC 0
+Ri IN PORT 50
+C4 PORT B1 10u
+Q1 NC1 B1 E1 Q2N3904
+R7 VCC B1 120k
+R8 B1 0 22k
+R1 VCC NC1 5.6k
+R2 E1 EX1 47
+R10 EX1 0 1k
+C2 EX1 0 220u
+C3 NC1 B2 22u
+Q2 NC2 B2 E2 Q2N3904
+R5 VCC B2 100k
+R6 B2 0 18k
+R4 VCC NC2 2.2k
+R3 E2 0 470
+C1 E2 0 220u
+C5 NC2 OUT 22u
+Rref OUT 0 1G
+Rfy1 E1 0 {RF}
+Rfy2 OUT 0 {RF}
+Vtest TEST 0 DC {VCTRLDC} AC 1
+Gfb E1 0 TEST 0 {-1/RF}
+Gff OUT 0 E1 0 {-1/RF}
+.param VSUP=12 RF=10k AIN=10m FREQ=10k BETA=100 VCTRLDC=1.031995181435117
+.include 2N3904_Edu.lib
+.temp 27
+.options plotwinsize=0 numdgt=8
+.ac dec 160 0.1 1G
+.meas AC T10k FIND mag(-V(OUT)/V(TEST)) AT 10k
+.meas AC Fcross WHEN mag(V(OUT)/V(TEST))=1 FALL=1
+.meas AC PhaseAtCross FIND ph(-V(OUT)/V(TEST)) WHEN mag(V(OUT)/V(TEST))=1 FALL=1
+.meas AC PM PARAM 180+if(PhaseAtCross>0,PhaseAtCross-360,PhaseAtCross)
+.meas AC Flow WHEN mag(V(OUT)/V(TEST))=1 RISE=1
+.meas AC PhaseLow FIND ph(-V(OUT)/V(TEST)) WHEN mag(V(OUT)/V(TEST))=1 RISE=1
+.meas AC PMlow PARAM 180-PhaseLow
+.step param RF list 47k 22k 10k 4.7k 2.2k 1k 470 100 10
+.end

@@ -1,0 +1,292 @@
+LTspice 24.1.5 for Windows
+Circuit: OL_SWING.net
+Start Time: Tue Nov 24 20:28:24 2026
+    --- Expanded Netlist ---
+.temp 27
+
+.options plotwinsize=0 numdgt=8
+
+VCC VCC 0 DC=12
+V1 IN 0 SINE=(0,2.4999999999999998e-05,10000) AC=(1)
+Ri IN PORT R=50
+C4 PORT B1 CAPACITANCE=9.999999999999999e-06
+Q1 NC1 B1 E1 0 Q2N3904 
+R7 VCC B1 R=120000
+R8 B1 0 R=22000
+R2 E1 EX1 R=47
+R10 EX1 0 R=1000
+Q2 NC2 B2 E2 0 Q2N3904 
+R5 VCC B2 R=100000
+R6 B2 0 R=18000
+R4 VCC NC2 R=2200
+R3 E2 0 R=470
+C5 NC2 OUT CAPACITANCE=2.2e-05
+R1 VCC NC1 R=5600
+C2 EX1 0 CAPACITANCE=0.00021999999999999998
+C3 NC1 B2 CAPACITANCE=2.2e-05
+C1 E2 0 CAPACITANCE=0.00021999999999999998
+Rref OUT 0 R=1000000000
+.model Q2N3904 NPN(IS=1e-14 VAF=100 BF=100 IKF=0.4 XTB=1.5 BR=4 CJC=4e-12 CJE=8e-12 RB=20 RC=0.1 RE=0.1 TR=2.5000000000000004e-07 TF=3.5e-10 ITF=1 VTF=2 XTF=3)
+
+* .four
+.four 10000 10 10 v(out)
+.end
+
+Options: plotwinsize=0 numdgt=8
+solver = Normal
+Maximum thread count: 20
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration for .op point succeeded.
+.step ain=2.5e-05
+.step ain=5e-05
+.step ain=0.0001
+.step ain=0.0002
+.step ain=0.0004
+.step ain=0.000412109375
+.step ain=0.000425
+.step ain=0.0005
+.step ain=0.001
+.step ain=0.002
+.step ain=0.005
+.step ain=0.01
+Total elapsed time: 13.444 seconds.
+
+Files loaded:
+OL_SWING.net
+standard.bjt
+2N3904_Edu.lib
+
+Measurement "Vmax" FAIL'ed
+Measurement "Vmin" FAIL'ed
+Measurement "Vpp" FAIL'ed
+Fourier components of  V(OUT)
+step 1
+N-Period=10
+DC component:-6.76665e-06
+
+Harmonic	Frequency	 Fourier 	Normalized	 Phase  	Normalized
+ Number 	  [Hz]   	Component	 Component	[degree]	Phase [deg]
+    1   	 1.000e+04	 5.432e-02	 1.000e+00	   91.16°	    0.00°
+    2   	 2.000e+04	 3.210e-05	 5.909e-04	    6.68°	  -84.47°
+    3   	 3.000e+04	 1.582e-07	 2.912e-06	   93.38°	    2.22°
+    4   	 4.000e+04	 3.335e-09	 6.138e-08	  -90.76°	 -181.92°
+    5   	 5.000e+04	 2.318e-09	 4.266e-08	  -90.36°	 -181.51°
+    6   	 6.000e+04	 1.311e-09	 2.413e-08	  -83.66°	 -174.81°
+    7   	 7.000e+04	 1.274e-09	 2.345e-08	  -84.56°	 -175.71°
+    8   	 8.000e+04	 1.316e-09	 2.422e-08	  -76.12°	 -167.27°
+    9   	 9.000e+04	 1.615e-09	 2.972e-08	 -103.79°	 -194.94°
+   10   	 1.000e+05	 9.884e-10	 1.820e-08	 -121.23°	 -212.39°
+Partial Harmonic Distortion: 0.059092%
+Total Harmonic Distortion:   0.059082%
+
+step 2
+N-Period=10
+DC component:-1.2113e-05
+
+Harmonic	Frequency	 Fourier 	Normalized	 Phase  	Normalized
+ Number 	  [Hz]   	Component	 Component	[degree]	Phase [deg]
+    1   	 1.000e+04	 1.086e-01	 1.000e+00	   91.16°	    0.00°
+    2   	 2.000e+04	 1.284e-04	 1.182e-03	    6.69°	  -84.47°
+    3   	 3.000e+04	 1.295e-06	 1.192e-05	   93.44°	    2.29°
+    4   	 4.000e+04	 7.893e-09	 7.265e-08	 -153.62°	 -244.77°
+    5   	 5.000e+04	 1.468e-09	 1.351e-08	  -87.33°	 -178.49°
+    6   	 6.000e+04	 1.691e-09	 1.557e-08	  -90.68°	 -181.84°
+    7   	 7.000e+04	 1.161e-09	 1.069e-08	  -99.03°	 -190.18°
+    8   	 8.000e+04	 1.434e-09	 1.320e-08	  -84.85°	 -176.00°
+    9   	 9.000e+04	 1.077e-09	 9.910e-09	  -95.62°	 -186.78°
+   10   	 1.000e+05	 1.087e-09	 1.001e-08	  -71.22°	 -162.37°
+Partial Harmonic Distortion: 0.118221%
+Total Harmonic Distortion:   0.118216%
+
+step 3
+N-Period=10
+DC component:-3.759e-05
+
+Harmonic	Frequency	 Fourier 	Normalized	 Phase  	Normalized
+ Number 	  [Hz]   	Component	 Component	[degree]	Phase [deg]
+    1   	 1.000e+04	 2.173e-01	 1.000e+00	   91.16°	    0.00°
+    2   	 2.000e+04	 5.142e-04	 2.367e-03	    6.69°	  -84.47°
+    3   	 3.000e+04	 1.038e-05	 4.779e-05	   93.43°	    2.27°
+    4   	 4.000e+04	 1.108e-07	 5.099e-07	 -171.92°	 -263.07°
+    5   	 5.000e+04	 4.583e-09	 2.110e-08	  -80.77°	 -171.92°
+    6   	 6.000e+04	 3.213e-09	 1.479e-08	  -85.22°	 -176.37°
+    7   	 7.000e+04	 2.374e-09	 1.093e-08	  -95.47°	 -186.63°
+    8   	 8.000e+04	 1.748e-09	 8.048e-09	  -94.84°	 -186.00°
+    9   	 9.000e+04	 1.386e-09	 6.381e-09	  -87.43°	 -178.59°
+   10   	 1.000e+05	 1.723e-09	 7.929e-09	  -85.46°	 -176.61°
+Partial Harmonic Distortion: 0.236707%
+Total Harmonic Distortion:   0.236705%
+
+step 4
+N-Period=10
+DC component:-0.000148248
+
+Harmonic	Frequency	 Fourier 	Normalized	 Phase  	Normalized
+ Number 	  [Hz]   	Component	 Component	[degree]	Phase [deg]
+    1   	 1.000e+04	 4.343e-01	 1.000e+00	   91.16°	    0.00°
+    2   	 2.000e+04	 2.064e-03	 4.751e-03	    6.67°	  -84.48°
+    3   	 3.000e+04	 8.325e-05	 1.917e-04	   93.42°	    2.27°
+    4   	 4.000e+04	 1.768e-06	 4.070e-06	 -173.66°	 -264.81°
+    5   	 5.000e+04	 3.897e-08	 8.974e-08	  -92.48°	 -183.63°
+    6   	 6.000e+04	 9.252e-09	 2.130e-08	  -87.79°	 -178.95°
+    7   	 7.000e+04	 7.195e-09	 1.657e-08	  -90.06°	 -181.21°
+    8   	 8.000e+04	 6.917e-09	 1.593e-08	  -89.74°	 -180.90°
+    9   	 9.000e+04	 5.867e-09	 1.351e-08	  -86.58°	 -177.74°
+   10   	 1.000e+05	 4.743e-09	 1.092e-08	  -89.77°	 -180.93°
+Partial Harmonic Distortion: 0.475536%
+Total Harmonic Distortion:   0.475535%
+
+step 5
+N-Period=10
+DC component:-0.000617545
+
+Harmonic	Frequency	 Fourier 	Normalized	 Phase  	Normalized
+ Number 	  [Hz]   	Component	 Component	[degree]	Phase [deg]
+    1   	 1.000e+04	 8.669e-01	 1.000e+00	   91.15°	    0.00°
+    2   	 2.000e+04	 8.366e-03	 9.651e-03	    6.62°	  -84.53°
+    3   	 3.000e+04	 6.708e-04	 7.738e-04	   93.40°	    2.24°
+    4   	 4.000e+04	 2.834e-05	 3.269e-05	 -174.02°	 -265.17°
+    5   	 5.000e+04	 9.392e-07	 1.083e-06	  -93.03°	 -184.19°
+    6   	 6.000e+04	 4.608e-08	 5.316e-08	  -85.52°	 -176.68°
+    7   	 7.000e+04	 3.510e-08	 4.050e-08	  -88.58°	 -179.73°
+    8   	 8.000e+04	 2.811e-08	 3.242e-08	  -89.98°	 -181.13°
+    9   	 9.000e+04	 2.502e-08	 2.886e-08	  -90.30°	 -181.45°
+   10   	 1.000e+05	 2.230e-08	 2.572e-08	  -89.00°	 -180.16°
+Partial Harmonic Distortion: 0.968165%
+Total Harmonic Distortion:   0.968165%
+
+step 6
+N-Period=10
+DC component:-0.0006571
+
+Harmonic	Frequency	 Fourier 	Normalized	 Phase  	Normalized
+ Number 	  [Hz]   	Component	 Component	[degree]	Phase [deg]
+    1   	 1.000e+04	 8.930e-01	 1.000e+00	   91.15°	    0.00°
+    2   	 2.000e+04	 8.890e-03	 9.955e-03	    6.62°	  -84.54°
+    3   	 3.000e+04	 7.340e-04	 8.220e-04	   93.40°	    2.24°
+    4   	 4.000e+04	 3.193e-05	 3.576e-05	 -174.03°	 -265.18°
+    5   	 5.000e+04	 1.084e-06	 1.214e-06	  -93.08°	 -184.24°
+    6   	 6.000e+04	 5.023e-08	 5.625e-08	  -85.40°	 -176.56°
+    7   	 7.000e+04	 3.764e-08	 4.215e-08	  -88.57°	 -179.72°
+    8   	 8.000e+04	 3.069e-08	 3.437e-08	  -89.87°	 -181.02°
+    9   	 9.000e+04	 2.693e-08	 3.016e-08	  -89.68°	 -180.84°
+   10   	 1.000e+05	 2.369e-08	 2.653e-08	  -89.39°	 -180.54°
+Partial Harmonic Distortion: 0.998928%
+Total Harmonic Distortion:   0.998927%
+
+step 7
+N-Period=10
+DC component:-0.000700665
+
+Harmonic	Frequency	 Fourier 	Normalized	 Phase  	Normalized
+ Number 	  [Hz]   	Component	 Component	[degree]	Phase [deg]
+    1   	 1.000e+04	 9.207e-01	 1.000e+00	   91.15°	    0.00°
+    2   	 2.000e+04	 9.466e-03	 1.028e-02	    6.61°	  -84.54°
+    3   	 3.000e+04	 8.056e-04	 8.750e-04	   93.39°	    2.24°
+    4   	 4.000e+04	 3.613e-05	 3.924e-05	 -174.04°	 -265.19°
+    5   	 5.000e+04	 1.259e-06	 1.367e-06	  -93.11°	 -184.27°
+    6   	 6.000e+04	 5.510e-08	 5.984e-08	  -84.79°	 -175.95°
+    7   	 7.000e+04	 4.080e-08	 4.431e-08	  -87.94°	 -179.10°
+    8   	 8.000e+04	 3.281e-08	 3.564e-08	  -89.55°	 -180.70°
+    9   	 9.000e+04	 2.876e-08	 3.123e-08	  -89.15°	 -180.31°
+   10   	 1.000e+05	 2.603e-08	 2.827e-08	  -90.69°	 -181.85°
+Partial Harmonic Distortion: 1.031820%
+Total Harmonic Distortion:   1.031819%
+
+step 8
+N-Period=10
+DC component:-0.000984687
+
+Harmonic	Frequency	 Fourier 	Normalized	 Phase  	Normalized
+ Number 	  [Hz]   	Component	 Component	[degree]	Phase [deg]
+    1   	 1.000e+04	 1.082e+00	 1.000e+00	   91.15°	    0.00°
+    2   	 2.000e+04	 1.320e-02	 1.220e-02	    6.58°	  -84.57°
+    3   	 3.000e+04	 1.317e-03	 1.217e-03	   93.38°	    2.22°
+    4   	 4.000e+04	 6.930e-05	 6.405e-05	 -174.10°	 -265.26°
+    5   	 5.000e+04	 2.773e-06	 2.563e-06	  -93.36°	 -184.51°
+    6   	 6.000e+04	 9.273e-08	 8.571e-08	  -84.21°	 -175.36°
+    7   	 7.000e+04	 6.387e-08	 5.903e-08	  -85.05°	 -176.20°
+    8   	 8.000e+04	 4.562e-08	 4.217e-08	  -88.34°	 -179.49°
+    9   	 9.000e+04	 4.097e-08	 3.787e-08	  -89.97°	 -181.13°
+   10   	 1.000e+05	 3.616e-08	 3.342e-08	  -90.36°	 -181.51°
+Partial Harmonic Distortion: 1.226403%
+Total Harmonic Distortion:   1.226403%
+
+step 9
+N-Period=10
+DC component:-0.00446062
+
+Harmonic	Frequency	 Fourier 	Normalized	 Phase  	Normalized
+ Number 	  [Hz]   	Component	 Component	[degree]	Phase [deg]
+    1   	 1.000e+04	 2.135e+00	 1.000e+00	   91.15°	    0.00°
+    2   	 2.000e+04	 5.732e-02	 2.685e-02	    6.27°	  -84.88°
+    3   	 3.000e+04	 1.099e-02	 5.147e-03	   93.21°	    2.06°
+    4   	 4.000e+04	 1.117e-03	 5.230e-04	 -174.59°	 -265.75°
+    5   	 5.000e+04	 7.788e-05	 3.648e-05	  -96.13°	 -187.28°
+    6   	 6.000e+04	 3.474e-06	 1.627e-06	 -128.29°	 -219.44°
+    7   	 7.000e+04	 2.213e-06	 1.036e-06	  -70.31°	 -161.46°
+    8   	 8.000e+04	 4.456e-07	 2.087e-07	  -18.95°	 -110.11°
+    9   	 9.000e+04	 1.399e-07	 6.552e-08	  -93.17°	 -184.32°
+   10   	 1.000e+05	 1.789e-07	 8.380e-08	  -92.57°	 -183.72°
+Partial Harmonic Distortion: 2.734184%
+Total Harmonic Distortion:   2.734184%
+
+step 10
+N-Period=10
+DC component:-0.0265722
+
+Harmonic	Frequency	 Fourier 	Normalized	 Phase  	Normalized
+ Number 	  [Hz]   	Component	 Component	[degree]	Phase [deg]
+    1   	 1.000e+04	 4.000e+00	 1.000e+00	   91.15°	    0.00°
+    2   	 2.000e+04	 3.052e-01	 7.630e-02	    5.19°	  -85.96°
+    3   	 3.000e+04	 9.761e-02	 2.441e-02	   92.36°	    1.21°
+    4   	 4.000e+04	 1.498e-02	 3.746e-03	 -176.76°	 -267.91°
+    5   	 5.000e+04	 7.114e-04	 1.779e-04	 -179.44°	 -270.59°
+    6   	 6.000e+04	 1.149e-03	 2.872e-04	 -168.30°	 -259.45°
+    7   	 7.000e+04	 4.718e-04	 1.180e-04	  -80.65°	 -171.80°
+    8   	 8.000e+04	 1.166e-04	 2.915e-05	   -5.22°	  -96.37°
+    9   	 9.000e+04	 1.096e-05	 2.740e-06	   20.42°	  -70.73°
+   10   	 1.000e+05	 9.516e-06	 2.379e-06	   26.84°	  -64.31°
+Partial Harmonic Distortion: 8.020048%
+Total Harmonic Distortion:   8.020049%
+
+step 11
+N-Period=10
+DC component:-0.294713
+
+Harmonic	Frequency	 Fourier 	Normalized	 Phase  	Normalized
+ Number 	  [Hz]   	Component	 Component	[degree]	Phase [deg]
+    1   	 1.000e+04	 6.277e+00	 1.000e+00	   91.32°	    0.00°
+    2   	 2.000e+04	 1.583e+00	 2.522e-01	    3.88°	  -87.45°
+    3   	 3.000e+04	 7.931e-01	 1.263e-01	   91.49°	    0.16°
+    4   	 4.000e+04	 5.842e-01	 9.308e-02	    6.44°	  -84.88°
+    5   	 5.000e+04	 4.506e-02	 7.180e-03	  -40.69°	 -132.02°
+    6   	 6.000e+04	 1.416e-02	 2.256e-03	  -99.57°	 -190.90°
+    7   	 7.000e+04	 3.370e-02	 5.369e-03	  106.39°	   15.06°
+    8   	 8.000e+04	 5.145e-02	 8.197e-03	 -170.93°	 -262.25°
+    9   	 9.000e+04	 7.415e-02	 1.181e-02	  109.37°	   18.05°
+   10   	 1.000e+05	 3.219e-02	 5.128e-03	   41.14°	  -50.18°
+Partial Harmonic Distortion: 29.753303%
+Total Harmonic Distortion:   29.761718%
+
+step 12
+N-Period=10
+DC component:-0.57211
+
+Harmonic	Frequency	 Fourier 	Normalized	 Phase  	Normalized
+ Number 	  [Hz]   	Component	 Component	[degree]	Phase [deg]
+    1   	 1.000e+04	 6.711e+00	 1.000e+00	   91.42°	    0.00°
+    2   	 2.000e+04	 1.434e+00	 2.136e-01	    3.69°	  -87.73°
+    3   	 3.000e+04	 1.609e+00	 2.398e-01	   93.62°	    2.20°
+    4   	 4.000e+04	 1.103e+00	 1.644e-01	    7.02°	  -84.41°
+    5   	 5.000e+04	 4.199e-01	 6.257e-02	   91.79°	    0.36°
+    6   	 6.000e+04	 6.953e-01	 1.036e-01	    9.46°	  -81.96°
+    7   	 7.000e+04	 5.670e-02	 8.448e-03	  -23.05°	 -114.47°
+    8   	 8.000e+04	 3.267e-01	 4.868e-02	    9.32°	  -82.10°
+    9   	 9.000e+04	 1.417e-01	 2.111e-02	  -62.00°	 -153.42°
+   10   	 1.000e+05	 8.312e-02	 1.238e-02	   -5.34°	  -96.76°
+Partial Harmonic Distortion: 38.450699%
+Total Harmonic Distortion:   38.514675%
+

@@ -1,0 +1,146 @@
+[
+  {
+    "file": "01_OpenLoop_AC.asc",
+    "components": 20,
+    "wires": 31,
+    "connectivity": "PASS; graphical pins match the executable netlist"
+  },
+  {
+    "file": "02_Feedback_AC.asc",
+    "components": 21,
+    "wires": 37,
+    "connectivity": "PASS; graphical pins match the executable netlist"
+  },
+  {
+    "file": "03_LoadedOpenLoop_MIDBAND.asc",
+    "components": 23,
+    "wires": 31,
+    "connectivity": "PASS; graphical pins match the executable netlist"
+  },
+  {
+    "file": "FB_LOOP_GAIN.asc",
+    "components": 25,
+    "wires": 31,
+    "connectivity": "PASS; graphical pins match the executable netlist"
+  },
+  {
+    "file": "FB_NOISE.asc",
+    "components": 21,
+    "wires": 37,
+    "connectivity": "PASS; graphical pins match the executable netlist"
+  },
+  {
+    "file": "FB_OP.asc",
+    "components": 21,
+    "wires": 37,
+    "connectivity": "PASS; graphical pins match the executable netlist"
+  },
+  {
+    "file": "FB_OP_RF_SWEEP.asc",
+    "components": 21,
+    "wires": 37,
+    "connectivity": "PASS; graphical pins match the executable netlist"
+  },
+  {
+    "file": "FB_OP_VCC_SWEEP.asc",
+    "components": 21,
+    "wires": 37,
+    "connectivity": "PASS; graphical pins match the executable netlist"
+  },
+  {
+    "file": "FB_RF_SQUARE.asc",
+    "components": 21,
+    "wires": 37,
+    "connectivity": "PASS; graphical pins match the executable netlist"
+  },
+  {
+    "file": "FB_RF_SWEEP.asc",
+    "components": 21,
+    "wires": 37,
+    "connectivity": "PASS; graphical pins match the executable netlist"
+  },
+  {
+    "file": "FB_RIN.asc",
+    "components": 21,
+    "wires": 37,
+    "connectivity": "PASS; graphical pins match the executable netlist"
+  },
+  {
+    "file": "FB_ROUT.asc",
+    "components": 22,
+    "wires": 37,
+    "connectivity": "PASS; graphical pins match the executable netlist"
+  },
+  {
+    "file": "FB_ROUT_RF_SWEEP.asc",
+    "components": 22,
+    "wires": 37,
+    "connectivity": "PASS; graphical pins match the executable netlist"
+  },
+  {
+    "file": "FB_SWING.asc",
+    "components": 21,
+    "wires": 37,
+    "connectivity": "PASS; graphical pins match the executable netlist"
+  },
+  {
+    "file": "FB_TRAN.asc",
+    "components": 21,
+    "wires": 37,
+    "connectivity": "PASS; graphical pins match the executable netlist"
+  },
+  {
+    "file": "FB_VCC.asc",
+    "components": 21,
+    "wires": 37,
+    "connectivity": "PASS; graphical pins match the executable netlist"
+  },
+  {
+    "file": "OL_NOISE.asc",
+    "components": 20,
+    "wires": 31,
+    "connectivity": "PASS; graphical pins match the executable netlist"
+  },
+  {
+    "file": "OL_OP.asc",
+    "components": 20,
+    "wires": 31,
+    "connectivity": "PASS; graphical pins match the executable netlist"
+  },
+  {
+    "file": "OL_OP_VCC_SWEEP.asc",
+    "components": 20,
+    "wires": 31,
+    "connectivity": "PASS; graphical pins match the executable netlist"
+  },
+  {
+    "file": "OL_RIN.asc",
+    "components": 20,
+    "wires": 31,
+    "connectivity": "PASS; graphical pins match the executable netlist"
+  },
+  {
+    "file": "OL_ROUT.asc",
+    "components": 21,
+    "wires": 31,
+    "connectivity": "PASS; graphical pins match the executable netlist"
+  },
+  {
+    "file": "OL_SWING.asc",
+    "components": 20,
+    "wires": 31,
+    "connectivity": "PASS; graphical pins match the executable netlist"
+  },
+  {
+    "file": "OL_TRAN.asc",
+    "components": 20,
+    "wires": 31,
+    "connectivity": "PASS; graphical pins match the executable netlist"
+  },
+  {
+    "file": "OL_VCC.asc",
+    "components": 20,
+    "wires": 31,
+    "connectivity": "PASS; graphical pins match the executable netlist"
+  }
+]

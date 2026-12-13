@@ -1,0 +1,98 @@
+LTspice 24.1.5 for Windows
+Circuit: FB_VCC.net
+Start Time: Tue Nov 24 20:16:19 2026
+    --- Expanded Netlist ---
+.temp 27
+
+.options plotwinsize=0 numdgt=8
+
+VCC VCC 0 DC=12
+V1 IN 0 SINE=(0,0.01,10000) AC=(1)
+Ri IN PORT R=50
+C4 PORT B1 CAPACITANCE=9.999999999999999e-06
+Q1 NC1 B1 E1 0 Q2N3904 
+R7 VCC B1 R=120000
+R8 B1 0 R=22000
+R2 E1 EX1 R=47
+R10 EX1 0 R=1000
+Q2 NC2 B2 E2 0 Q2N3904 
+R5 VCC B2 R=100000
+R6 B2 0 R=18000
+R4 VCC NC2 R=2200
+R3 E2 0 R=470
+C5 NC2 OUT CAPACITANCE=2.2e-05
+R1 VCC NC1 R=5600
+C2 EX1 0 CAPACITANCE=0.00021999999999999998
+C3 NC1 B2 CAPACITANCE=2.2e-05
+C1 E2 0 CAPACITANCE=0.00021999999999999998
+Rref OUT 0 R=1000000000
+Rf E1 OUT R=10000
+.model Q2N3904 NPN(IS=1e-14 VAF=100 BF=100 IKF=0.4 XTB=1.5 BR=4 CJC=4e-12 CJE=8e-12 RB=20 RC=0.1 RE=0.1 TR=2.5000000000000004e-07 TF=3.5e-10 ITF=1 VTF=2 XTF=3)
+
+.end
+
+Options: plotwinsize=0 numdgt=8
+solver = Normal
+Maximum thread count: 20
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration for .op point succeeded.
+.step vsup=12
+.step vsup=10
+.step vsup=8
+.step vsup=6
+.step vsup=5
+.step vsup=4
+Total elapsed time: 0.195 seconds.
+
+Files loaded:
+FB_VCC.net
+standard.bjt
+2N3904_Edu.lib
+
+
+Measurement: Av10k
+  step	mag(V(OUT)/V(IN))	at
+     1	(45.601417515dB,0°)	10000
+     2	(45.4063144606dB,0°)	10000
+     3	(44.9747276627dB,0°)	10000
+     4	(43.4807963362dB,0°)	10000
+     5	(40.4421316588dB,0°)	10000
+     6	(25.0375676172dB,0°)	10000
+
+Measurement: AvBase10k
+  step	mag(V(OUT)/V(B1))	at
+     1	(45.6307238416dB,0°)	10000
+     2	(45.4359825572dB,0°)	10000
+     3	(45.0050536666dB,0°)	10000
+     4	(43.5124698308dB,0°)	10000
+     5	(40.4745363614dB,0°)	10000
+     6	(25.0664014563dB,0°)	10000
+
+Measurement: Rin10k
+  step	mag(V(PORT)/(-I(V1)))	at
+     1	(83.4040078958dB,0°)	10000
+     2	(83.2974792754dB,0°)	10000
+     3	(83.1069892879dB,0°)	10000
+     4	(82.7293344661dB,0°)	10000
+     5	(82.5311976652dB,0°)	10000
+     6	(83.5473072249dB,0°)	10000
+
+Measurement: fH
+  step	mag(V(OUT)/V(IN))=Av10k/sqrt(2)
+     1	5129516.64691
+     2	4435805.20281
+     3	3558894.94272
+     4	2434271.18851
+     5	1843736.04863
+     6	1752487.76857
+
+Measurement: fL
+  step	mag(V(OUT)/V(IN))=Av10k/sqrt(2)
+     1	16.2838821229
+     2	16.2243163377
+     3	16.0167864308
+     4	14.9350438909
+     5	12.4060939466
+     6	4.70966821575

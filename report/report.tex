@@ -1,0 +1,426 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX from the folder containing figures/ and fonts/.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=19mm,right=19mm,top=18mm,bottom=17mm,includeheadfoot,
+  headheight=23pt,headsep=5mm,footskip=11mm]{geometry}
+\usepackage[no-math]{fontspec}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage[bidi=default,layout=tabular]{babel}
+\babelprovide[import,main]{persian}
+\babelprovide[import]{english}
+\IfFileExists{fonts/NotoSansArabic-Regular.ttf}{%
+  \babelfont{rm}[Path=fonts/,UprightFont=*-Regular,BoldFont=*-Bold,
+    Extension=.ttf,Script=Arabic]{NotoSansArabic}%
+}{%
+  \babelfont{rm}[Script=Arabic]{Noto Sans Arabic}%
+}
+\babelfont[english]{rm}{Latin Modern Roman}
+\newcommand{\lr}[1]{\foreignlanguage{english}{#1}}
+
+\definecolor{ink}{HTML}{182638}
+\definecolor{blue}{HTML}{204868}
+\definecolor{muted}{HTML}{475B6E}
+\definecolor{rulegray}{HTML}{C5D0D9}
+\hypersetup{
+  pdftitle={گزارش آزمایش چهارم آزمایشگاه الکترونیک ۲},
+  pdfauthor={محمد مهدی شمسایی},
+  pdfsubject={فیدبک منفی در تقویت‌کنندهٔ ترانزیستوری دوطبقه}
+}
+\graphicspath{{figures/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.20}
+\linespread{1.13}
+\raggedbottom
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\color{muted}\small\hbox{\beginR آزمایشگاه الکترونیک ۲، آزمایش چهارم\endR}}
+\fancyhead[L]{\color{muted}\small\hbox{\beginR دانشگاه صنعتی شریف\endR}}
+\fancyfoot[C]{\color{muted}\small\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height 0.45pt\hfill}}
+\renewcommand{\headrulewidth}{0.45pt}
+
+\newcommand{\reportsection}[1]{%
+  \section*{\color{blue}#1}%
+}
+\newcommand{\reportsubsection}[1]{%
+  \par\addvspace{7pt}\noindent{\color{blue}\bfseries #1}\par\nobreak\vspace{2pt}%
+}
+\newcommand{\tabletitle}[2]{%
+  \par\smallskip\noindent{\small\color{blue}\textbf{جدول #1.}\enspace #2}\par\nobreak%
+}
+\newcommand{\figurecaption}[2]{%
+  \par\smallskip{\small\color{muted}\textbf{شکل #1.}\enspace #2\par}%
+}
+% XeTeX positions the graphic specials left to right inside right-to-left text.
+\newcommand{\labimage}[2][]{%
+  \leavevmode\hbox{\beginL\includegraphics[#1]{#2}\endL}%
+}
+% The trims frame the instruments while keeping the original JPEGs in figures/.
+\newcommand{\labphoto}[6]{%
+  \begin{minipage}[t]{#1}
+    \vspace{0pt}
+    \centering
+    \labimage[width=\linewidth,height=#2,keepaspectratio,trim=#3,clip]{#4}\par
+    \raggedleft\figurecaption{#5}{#6}
+  \end{minipage}%
+}
+
+\begin{document}
+\color{ink}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{25mm}
+{\Large\bfseries دانشگاه صنعتی شریف\par}
+\vspace{2mm}
+{\large دانشکدهٔ مهندسی برق\par}
+\vspace{32mm}
+{\color{blue}\rule{28mm}{1pt}\par}
+\vspace{7mm}
+{\fontsize{31}{48}\selectfont\bfseries\color{blue}
+گزارش آزمایش چهارم\par
+آزمایشگاه الکترونیک ۲\par}
+\vspace{7mm}
+{\large\color{muted} فیدبک منفی در تقویت‌کنندهٔ ترانزیستوری دوطبقه\par}
+\vspace{25mm}
+{\Large\bfseries محمد مهدی شمسایی\par}
+\vspace{3mm}
+
+\end{titlepage}
+\setcounter{page}{2}
+
+\reportsection{۱. مدار و نقطهٔ کار}
+مدار شکل ۱ از دو طبقهٔ امیتر مشترک با ترانزیستور \lr{2N3904} و تغذیهٔ نامی
+\(V_{\mathrm{CC}}=12\,\mathrm{V}\) تشکیل شده است.
+\(C_3\) سیگنال را بین دو طبقه کوپله می‌کند و \(C_5\) مؤلفهٔ متناوب کلکتور \(Q_2\) را به
+خروجی می‌رساند. مدار ابتدا با شاخهٔ بازِ \(R_f\) روی بردبورد بررسی شد.
+سپس برای بستن حلقه، دو مقاومت \(220\,\Omega\) و \(10\,\mathrm{k}\Omega\) به‌نوبت در
+جایگاه \(R_f\)، بین خروجی و امیتر \(Q_1\)، قرار گرفتند.
+
+\begin{center}
+  \labimage[width=0.78\textwidth,height=77mm,keepaspectratio]{circuit.png}
+  \figurecaption{۱}{شماتیک تقویت‌کننده و مسیر بازگشت از خروجی به امیتر طبقهٔ اول، برگرفته از دستور کار.}
+\end{center}
+
+در تحلیل بایاس، \(C_3\) دو طبقه را از نظر جریان مستقیم جدا می‌کند و \(C_5\) مانع
+عبور جریان مستقیم از کلکتور دوم به شاخهٔ فیدبک می‌شود. جریان کلکتور هر ترانزیستور از
+افت ولتاژ روی مقاومت بالایی کلکتور به دست آمد. با \(R_1=5.6\,\mathrm{k}\Omega\) و
+\(R_4=2.2\,\mathrm{k}\Omega\) داریم
+\[
+  I_{C1}=\frac{5.91\,\mathrm{V}}{5.6\,\mathrm{k}\Omega}=1.055\,\mathrm{mA},
+  \qquad
+  I_{C2}=\frac{4.35\,\mathrm{V}}{2.2\,\mathrm{k}\Omega}=1.977\,\mathrm{mA}.
+\]
+
+\tabletitle{۱}{نقطهٔ کار حلقه‌باز در آزمایش و مقایسه با پیش‌گزارش}
+{\small\centering
+\begin{tabular}{ccccccc}
+\toprule
+\multicolumn{3}{c}{\(\boldsymbol{Q_2}\)}
+  & \multicolumn{3}{c}{\(\boldsymbol{Q_1}\)} & \\
+\cmidrule(lr){1-3}\cmidrule(lr){4-6}
+شبیه‌سازی & دستی & آزمایش & شبیه‌سازی & دستی & آزمایش & کمیت \\
+\midrule
+\(1.560\) & \(1.556\) & \(\mathbf{1.620}\) & \(1.686\) & \(1.686\) & \(\mathbf{1.766}\)
+  & \(V_B\;(\mathrm{V})\) \\
+\(6.984\) & \(7.179\) & \(\mathbf{6.67}\) & \(5.501\) & \(5.794\) & \(\mathbf{5.04}\)
+  & \(V_{CE}\;(\mathrm{V})\) \\
+\(1.875\) & \(1.802\) & \(\mathbf{1.977}\) & \(0.976\) & \(0.932\) & \(\mathbf{1.055}\)
+  & \(I_C\;(\mathrm{mA})\) \\
+\bottomrule
+\end{tabular}\par}
+
+با \(V_{\mathrm{CC}}\) نامی، از رابطهٔ \(V_C=V_{\mathrm{CC}}-I_C R_C\) ولتاژ
+کلکتورهای اول و دوم به‌ترتیب حدود \(6.09\) و \(7.65\,\mathrm V\) است.
+در هر دو طبقه \(V_C>V_B\) و \(V_B>V_E\) برقرار است. بنابراین هر دو ترانزیستور
+در نقطهٔ کار در ناحیهٔ فعال مستقیم قرار دارند.
+
+\clearpage
+\reportsection{خوانش‌های مولتی‌متر}
+
+\reportsubsection{ترانزیستور طبقهٔ اول \texorpdfstring{\(Q_1\)}{Q1}}
+% Original photos: V_base q1.jpg, V_ce q1.jpg, divide by 5.6kohm Ic q1.jpg.
+\noindent
+\labphoto{0.315\textwidth}{55mm}{0bp 200bp 15bp 420bp}{q1-base.jpg}{۲}
+  {ولتاژ بیس \(Q_1\) نسبت به زمین برابر \(1.766\,\mathrm V\).}
+\hfill
+\labphoto{0.315\textwidth}{55mm}{20bp 270bp 10bp 410bp}{q1-vce.jpg}{۳}
+  {ولتاژ کلکتور نسبت به امیتر \(Q_1\) برابر \(5.04\,\mathrm V\).}
+\hfill
+\labphoto{0.315\textwidth}{55mm}{30bp 250bp 20bp 435bp}{q1-collector-resistor.jpg}{۴}
+  {افت \(5.91\,\mathrm V\) روی \(R_1=5.6\,\mathrm{k}\Omega\).}
+\par
+
+\vspace{6mm}
+\reportsubsection{ترانزیستور طبقهٔ دوم \texorpdfstring{\(Q_2\)}{Q2}}
+% Original photos: V_base q2.jpg, V_ce q2.jpg, divide by 2.2kohm Ic_q2.jpg.
+\noindent
+\labphoto{0.315\textwidth}{55mm}{10bp 240bp 5bp 410bp}{q2-base.jpg}{۵}
+  {ولتاژ بیس \(Q_2\) نسبت به زمین برابر \(1.620\,\mathrm V\).}
+\hfill
+\labphoto{0.315\textwidth}{55mm}{10bp 270bp 5bp 410bp}{q2-vce.jpg}{۶}
+  {ولتاژ کلکتور نسبت به امیتر \(Q_2\) برابر \(6.67\,\mathrm V\).}
+\hfill
+\labphoto{0.315\textwidth}{55mm}{20bp 290bp 0bp 425bp}{q2-collector-resistor.jpg}{۷}
+  {افت \(4.35\,\mathrm V\) روی \(R_4=2.2\,\mathrm{k}\Omega\).}
+\par
+
+\vspace{4mm}
+در مقایسه با شبیه‌سازی، جریان کلکتور \(Q_1\) حدود \(8.1\%\) و جریان \(Q_2\)
+حدود \(5.4\%\) بالاتر است. ولتاژ \(V_{CE}\) نیز به‌ترتیب حدود \(8.4\%\) و \(4.5\%\)
+کمتر است. افزایش \(I_C\) با افت بیشتر روی مقاومت کلکتور و کاهش \(V_{CE}\) سازگار است.
+تلرانس مقاومت‌ها و تفاوت \(V_{BE}\) و بهرهٔ جریانی ترانزیستورهای واقعی با مدل،
+از عوامل اختلاف‌اند.
+
+\clearpage
+\reportsection{۲. بهره و سوئینگ حلقه‌باز}
+در میان‌باند، \(C_1\) مقاومت \(470\,\Omega\) امیتر دوم و \(C_2\) مقاومت
+\(1\,\mathrm{k}\Omega\) امیتر اول را بای‌پس می‌کند. مقاومت \(47\,\Omega\)
+در امیتر اول در مسیر سیگنال باقی می‌ماند. ورودی طبقهٔ دوم نیز کلکتور طبقهٔ
+اول را بارگذاری می‌کند. با این بارگذاری، بهره‌های محاسبه‌شدهٔ دو طبقه
+به‌ترتیب \(-13.82\) و \(-152.56\) هستند. در نتیجه خروجی کل با ورودی هم‌علامت است.
+بهره از سمت مولد، با احتساب مقاومت داخلی \(50\,\Omega\)، در پیش‌گزارش به‌صورت دستی
+حدود \(2088\,\mathrm{V/V}\) و در شبیه‌سازی \(2172.98\,\mathrm{V/V}\) به دست آمد.
+
+% Original photos: گین دو طبقه بدون فیدبک.jpg and Swing.jpg.
+\noindent
+\labphoto{0.48\textwidth}{65mm}{0bp 210bp 155bp 325bp}{open-loop-gain.jpg}{۸}
+  {آزمون بهرهٔ دو طبقه بدون فیدبک. مقیاس‌های ورودی و خروجی به‌ترتیب \(20\,\mathrm{mV/div}\) و \(5\,\mathrm{V/div}\) هستند.}
+\hfill
+\labphoto{0.48\textwidth}{65mm}{95bp 350bp 115bp 325bp}{open-loop-swing.jpg}{۹}
+  {آزمون سوئینگ حلقه‌باز. مقیاس خروجی \(2\,\mathrm{V/div}\) است و بخش‌های تخت، رسیدن به حد خروجی را نشان می‌دهند.}
+\par
+
+شکل ۸ اختلاف مقیاس ورودی و خروجی و تخت‌شدن قله‌های خروجی را نشان می‌دهد.
+برای سنجش بهرهٔ خطی، نسبت \(V_{\mathrm{o,pp}}/V_{\mathrm{in,pp}}\) در دامنه‌ای
+به کار می‌رود که هر دو موج سینوسی بمانند. بهرهٔ بزرگ حلقه‌باز توضیح می‌دهد
+چرا خروجیِ ثبت‌شده با افزایش دامنهٔ ورودی سریع به محدودیت سوئینگ می‌رسد.
+
+\reportsubsection{حد سوئینگ و خواندن شکل ۹}
+بر اساس نقطهٔ کار دستی پیش‌گزارش، کلکتور دوم تا
+\(12-V_{C2}\simeq3.97\,\mathrm V\) به‌سمت بالا و تا
+\(V_{C2}-V_{E2}-V_{CE,\mathrm{sat}}\simeq6.98\,\mathrm V\)
+به‌سمت پایین جا دارد. این دو حد به‌ترتیب به قطع و اشباع \(Q_2\) مربوط‌اند.
+در شکل ۹، فاصلهٔ ترازهای بالایی و پایینی در سیکل‌های کلیپ‌شده حدود ۵ تا
+۵٫۵ خانه، یعنی در حد \(10\) تا \(11\,\mathrm{V_{pp}}\)، است.
+این دامنه با نمونهٔ کلیپ‌شدهٔ \(10.96\,\mathrm{V_{pp}}\) در پیش‌گزارش
+سازگار است.
+
+محدودهٔ کم‌اعوجاج در آزمایش نزدیک به پیش‌گزارش گزارش شد. مقدار مرجع حلقه‌باز
+با معیار \(\mathrm{THD}\leq1\%\) برابر \(1.784\,\mathrm{V_{pp}}\) برای دامنهٔ
+ورودی حدود \(0.412\,\mathrm{mV_{pk}}\) بود. شکل ۹ ثبتِ خروجی در تحریک
+بزرگ‌تر است و بخش تخت آن برای تشخیص کلیپ‌شدن به کار می‌رود.
+
+\clearpage
+\reportsection{۳. اندازه‌گیری مقاومت‌های ورودی و خروجی}
+\reportsubsection{مقاومت ورودی}
+در روش تقسیم ولتاژ، \(R_x\) با ورودی سری می‌شود. برای دو موج تقریباً هم‌فاز،
+اگر \(V_a\) و \(V_b\) به‌ترتیب دامنهٔ پیش و پس از \(R_x\) باشند،
+\(R_{\mathrm{in}}\simeq R_x V_b/(V_a-V_b)\) است. نسبتِ
+\(V_b/V_a\) در شکل ۱۰ از روی شبکه حدود \(0.44\) و در شکل ۱۱ برابر
+\(376/420\simeq0.895\) است، که به‌ترتیب \(0.79R_x\) و \(8.55R_x\) می‌دهد.
+مقادیر مرجع پیش‌گزارش، \(5.44\,\mathrm{k}\Omega\) برای حلقه‌باز و
+\(14.80\,\mathrm{k}\Omega\) برای \(R_f=10\,\mathrm{k}\Omega\)، با این نسبت‌ها
+در صورت \(R_x\simeq6.9\) و \(1.73\,\mathrm{k}\Omega\) سازگارند.
+برای استخراج مقدار تجربی باید مقدار \(R_x\) و اتصال کانال‌ها مشخص باشد.
+
+% Original photos: R_in no feedback.jpg and R_in 10k gozashtim.jpg.
+\noindent
+\labphoto{0.48\textwidth}{49mm}{120bp 372bp 160bp 320bp}{input-open-loop.jpg}{۱۰}
+  {آزمون مقاومت ورودی بدون فیدبک. هر دو کانال روی \(50\,\mathrm{mV/div}\) تنظیم شده‌اند.}
+\hfill
+\labphoto{0.48\textwidth}{49mm}{105bp 545bp 155bp 208bp}{input-10k.jpg}{۱۱}
+  {آزمون مقاومت ورودی با تنظیم \(10\,\mathrm{k}\Omega\) ثبت‌شده در نام عکس.
+  خوانش‌ها \(420\) و \(376\,\mathrm{mV_{pp}}\) هستند.}
+\par
+
+\reportsubsection{مقاومت خروجی}
+با ورودیِ زمین‌شده از نظر متناوب، منبع آزمون از مسیر \(180\,\Omega\) به
+خروجی تزریق می‌کند. با \(V_a\) در سمت منبعِ مقاومت و \(V_o\) در گره خروجی،
+برای موج‌های تقریباً هم‌فاز \(R_{\mathrm{out}}\simeq180\,\Omega\,
+V_o/(V_a-V_o)\) است. پیش‌گزارش برای حلقه‌باز
+\(R_4\parallel r_{o2}\simeq2.12\,\mathrm{k}\Omega\) می‌دهد، که متناظر با
+\(V_o/V_a\simeq0.92\) است. اگر کانال‌های ۱ و ۲ شکل ۱۳ به همین ترتیب
+وصل باشند، \(84/336=0.25\) به \(60\,\Omega\) می‌انجامد. این اختلاف
+برای تعیین مقدار تجربیِ حلقه‌باز، بررسی محل پراب‌ها و وضعیت بار را ضروری می‌کند.
+
+% Original photos: R_out.jpg and R out منبع با 180 ohm سری.jpg.
+\noindent
+\labphoto{0.48\textwidth}{49mm}{0bp 429bp 177bp 225bp}{output-test.jpg}{۱۲}
+  {ثبت آزمون مقاومت خروجی. دو موجِ آزمون روی مقیاس \(50\,\mathrm{mV/div}\) دیده می‌شوند.}
+\hfill
+\labphoto{0.48\textwidth}{49mm}{125bp 391bp 153bp 280bp}{output-series-180.jpg}{۱۳}
+  {آزمون خروجی با \(180\,\Omega\) سری با منبع. خوانش‌ها \(336\) و \(84\,\mathrm{mV_{pp}}\) هستند.}
+\par
+
+\clearpage
+\reportsection{۴. تغییر مقاومت فیدبک}
+با افزایش \(v_o\)، ولتاژ امیتر \(Q_1\) از مسیر \(R_f\) بالا می‌رود و
+\(v_{BE1}=v_{B1}-v_{E1}\) کم می‌شود. مسیر بازگشت با افزایش اولیهٔ خروجی
+مقابله می‌کند. این فیدبک منفیِ ولتاژی با اختلاط سری در ورودی و
+نمونه‌برداری موازی در خروجی است.
+
+\reportsubsection{محاسبهٔ بهره با بارگذاری شبکه}
+در میان‌باند، ضریب بازگشت \(\beta_f\) و بارهای معادل شبکه به صورت زیرند.
+\(A_\ell\) بهرهٔ مسیر مستقیم پس از اعمال این بارها و \(T\) بهرهٔ حلقه است.
+\[
+\begin{aligned}
+ \beta_f&=\frac{R_2}{R_f+R_2},&
+ R_{E1,\ell}&=R_2\parallel R_f,&
+ R_{C2,\ell}&=R_4\parallel r_{o2}\parallel(R_f+R_2),\\
+ T&=\beta_f A_\ell,&
+ A_{v,f}&\simeq \frac{A_\ell}{1+T}\,\frac{R_{\mathrm{in},f}}{50\,\Omega+R_{\mathrm{in},f}}.
+\end{aligned}
+\]
+برای محاسبهٔ \(A_\ell\)، در بهره‌های طبقهٔ اول و دوم به‌ترتیب
+\(R_{E1,\ell}\) و \(R_{C2,\ell}\) جای‌گذاری می‌شوند. در این تقریب،
+\(R_{\mathrm{in},f}\simeq(R_7\parallel R_8)\parallel
+\{[r_{\pi1}+(\beta_{\mathrm{BJT}}+1)R_{E1,\ell}](1+T)\}\)
+و \(R_{\mathrm{out},f}\simeq R_{C2,\ell}/(1+T)\) است.
+
+\tabletitle{۲}{نتیجهٔ محاسبهٔ میان‌باند برای دو مقدار مقاومت فیدبک}
+{\small\centering
+\begin{tabular}{cccccc}
+\toprule
+\(R_{\mathrm{out},f}\;(\Omega)\) & \(R_{\mathrm{in},f}\;(\mathrm{k}\Omega)\) &
+\(A_{v,f}\;(\mathrm{V/V})\) & \(T\) & \(\beta_f\) & \(R_f\) \\
+\midrule
+\(4.96\) & \(17.56\) & \(5.546\) & \(46.84\) & \(0.1760\) & \(220\,\Omega\) \\
+\(190.65\) & \(14.60\) & \(189.80\) & \(8.17\) & \(0.004678\) & \(10\,\mathrm{k}\Omega\) \\
+\bottomrule
+\end{tabular}\par}
+
+افزایش \(R_f\) هم بازگشت ولتاژ را ضعیف‌تر می‌کند و هم بار مقاومتی طبقهٔ دوم را
+سبک‌تر می‌کند. نتیجهٔ محاسبه، افزایش بهرهٔ خطی به اندازهٔ
+\(\boldsymbol{189.80/5.546\simeq34.2}\) برابر است. مقاومت خروجی نیز حدود
+\(38.5\) برابر می‌شود و مقاومت ورودی از \(17.56\) به \(14.60\,\mathrm{k}\Omega\)
+می‌رسد. این جهت تغییر با تضعیف فیدبک ولتاژیِ سری سازگار است.
+
+% Original photos: Gain close loop 220 ohm.jpg and Swing 220ohm.jpg.
+\noindent
+\labphoto{0.48\textwidth}{53mm}{40bp 120bp 8bp 218bp}{gain-feedback-220.jpg}{۱۴}
+  {آزمون بهرهٔ حلقه‌بسته با \(220\,\Omega\). خروجیِ ثبت‌شده در این دامنه
+  شکل تقریباً سینوسی دارد.}
+\hfill
+\labphoto{0.48\textwidth}{53mm}{148bp 530bp 90bp 170bp}{swing-feedback-220.jpg}{۱۵}
+  {آزمون سوئینگ با \(220\,\Omega\). نمایشگر \(3.20\,\mathrm{V_{pp}}\) را برای
+  خروجی همراه با اعوجاج و مؤلفه‌های سریع نشان می‌دهد.}
+\par
+
+شکل ۱۴ پاسخ مدار با فیدبک قوی‌تر را در تحریک کوچک‌تر نشان می‌دهد. برای محاسبهٔ
+بهرهٔ تجربی در این ثبت، خوانش هم‌زمان دامنهٔ کانال فعال مولد و خروجی لازم است.
+در شکل ۱۵، \(3.20\,\mathrm{V_{pp}}\) خوانش شکل‌موجِ موجود است. تعیین حد
+سوئینگ کم‌اعوجاج برای \(220\,\Omega\) به ثبت آستانهٔ اعوجاج نیاز دارد.
+
+\clearpage
+\reportsection{۵. کلیپ‌شدن و مقاومت خروجی با فیدبک ۱۰ کیلو‌اهم}
+
+% Original photos: گین با مقاومت ۱۰ کی.jpg and Routfeadback10k va 180 ohm series ba manba.jpg.
+\noindent
+\labphoto{0.48\textwidth}{65mm}{100bp 318bp 95bp 250bp}{gain-feedback-10k.jpg}{۱۶}
+  {آزمون بهره با \(R_f=10\,\mathrm{k}\Omega\). کانال ۱
+  \(126\,\mathrm{mV_{pp}}\) و کانال ۲، با قله‌های تخت، \(10.1\,\mathrm{V_{pp}}\) را نشان می‌دهد.}
+\hfill
+\labphoto{0.48\textwidth}{65mm}{175bp 472bp 150bp 265bp}{output-feedback-10k-series-180.jpg}{۱۷}
+  {آزمون \(R_{\mathrm{out}}\) با \(R_f=10\,\mathrm{k}\Omega\) و
+  \(180\,\Omega\) سری با منبع آزمون. خوانش‌ها \(352\) و \(158\,\mathrm{mV_{pp}}\) هستند.}
+\par
+
+\reportsubsection{چرا خروجی با مقاومت بزرگ‌تر اشباع شد؟}
+اگر مدار در محدودهٔ خطی می‌ماند، ورودی ثبت‌شده در شکل ۱۶ با بهرهٔ
+محاسباتی \(189.80\,\mathrm{V/V}\) به خروجی
+\[
+ V_{\mathrm{o,pp}}^{\mathrm{linear}}
+ \simeq 189.80\times0.126\,\mathrm V=23.9\,\mathrm{V_{pp}}
+\]
+نیاز داشت. این مقدار از دامنه‌ای که تغذیهٔ \(12\,\mathrm V\) و نقطهٔ کار
+در اختیار طبقهٔ خروجی می‌گذارند بیشتر است. به همین دلیل قله‌های خروجی
+در شکل ۱۶ تخت شده‌اند. نسبت دامنه‌های ثبت‌شده،
+\(10.1/0.126\simeq80.2\)، مربوط به موج کلیپ‌شده است.
+برای مقایسه، همین ورودی در مدل خطیِ \(220\,\Omega\) خروجی حدود
+\(0.70\,\mathrm{V_{pp}}\) می‌خواست.
+
+در شبیه‌سازی پیش‌گزارش برای \(10\,\mathrm{k}\Omega\)، سوئینگ کم‌اعوجاج
+با \(\mathrm{THD}\leq1\%\) برابر \(5.991\,\mathrm{V_{pp}}\)، در دامنهٔ
+ورودی \(15.94\,\mathrm{mV_{pk}}\)، بود. محدودهٔ سوئینگ در آزمایش نزدیک به
+این مرجع گزارش شد. شکل ۱۶ وضعیت پس از عبور از این محدوده را نشان می‌دهد.
+
+\reportsubsection{محاسبه با مقاومت آزمون سری \(180\,\Omega\)}
+اگر در شکل ۱۷ کانال ۱ ولتاژ بلافاصله پیش از \(180\,\Omega\) و کانال ۲
+ولتاژ گره خروجی باشد، تقسیم ولتاژ مقدار زیر را می‌دهد.
+\[
+ R_{\mathrm{out},10k}\simeq
+ 180\,\Omega\,\frac{158}{352-158}=146.6\,\Omega .
+\]
+این برآورد با مرجع شبیه‌سازی \(185.15\,\Omega\) هم‌مرتبه است.
+اگر مرجع \(352\,\mathrm{mV_{pp}}\) ولتاژ بی‌بارِ مولد پیش از مقاومت داخلی
+\(50\,\Omega\) باشد، مقاومت سری مؤثر \(230\,\Omega\) و برآورد
+\(187.3\,\Omega\) می‌شود. در خوانش از گره بعد از مقاومت داخلی مولد،
+همان برآورد \(146.6\,\Omega\) معتبر است.
+
+\clearpage
+\reportsection{۶. کاهش تغذیه و جمع‌بندی نتایج}
+
+\reportsubsection{اثر تغذیه بر بهره و بایاس}
+جدول ۳ نتیجهٔ شبیه‌سازی با ورودی کوچک در \(10\,\mathrm{kHz}\) را نشان می‌دهد.
+از \(12\) تا \(8\,\mathrm V\)، بهرهٔ حلقه‌باز حدود \(41.2\%\) و بهره با
+فیدبک \(10\,\mathrm{k}\Omega\) حدود \(7.0\%\) افت می‌کند. با کاهش تغذیه،
+جریان کلکتور و \(g_m=I_C/V_T\) کم می‌شوند. فیدبک حساسیت بهره به تغییر
+کوچک \(A_\ell\) را به عامل \(1/(1+T)\) می‌رساند. نزدیک \(4\,\mathrm V\)،
+جریان و بهرهٔ حلقه به‌اندازه‌ای پایین‌اند که بهرهٔ حلقه‌بسته نیز به‌شدت افت می‌کند.
+
+\tabletitle{۳}{بهرهٔ سیگنال کوچک بر حسب تغذیه، از شبیه‌سازی پیش‌گزارش}
+{\small\centering
+\begin{tabular}{c cc}
+\toprule
+\(A_v\) با فیدبک \(10\,\mathrm{k}\Omega\) & \(A_v\) بدون فیدبک & \(V_{\mathrm{CC}}\;(\mathrm V)\) \\
+\midrule
+\(190.58\) & \(2172.98\) & \(12\) \\
+\(186.34\) & \(1792.54\) & \(10\) \\
+\(177.31\) & \(1278.36\) & \(8\) \\
+\(149.29\) & \(605.48\) & \(6\) \\
+\(105.22\) & \(252.80\) & \(5\) \\
+\(17.86\) & \(23.74\) & \(4\) \\
+\bottomrule
+\end{tabular}\par}
+
+\reportsubsection{پهنای باند، پایداری و نویز}
+\(f_H\) در افت \(3\,\mathrm{dB}\) نسبت به بهرهٔ میان‌باند تعریف می‌شود.
+کاهش بهره با فیدبک، اثر قطب غالب را در یک بازهٔ فرکانسی بزرگ‌تر جبران می‌کند.
+در شبیه‌سازی، \(f_H\) از \(0.440\) به \(5.129\,\mathrm{MHz}\)
+برای \(R_f=10\,\mathrm{k}\Omega\) رسیده است. کاهش زیاد \(R_f\)،
+فرکانس گذرِ بهرهٔ حلقه از واحد را بالا می‌برد. در این فرکانس، تأخیر فاز قطب‌های
+مدار و ظرفیت‌های پراکنده می‌تواند حاشیهٔ فاز را کم کند و زنگ‌زدن یا نوسان به بار آورد.
+برای تعیین منشأ رد ضخیم شکل ۱۵، آزمون پاسخ پله یا خروجی با ورودی صفر لازم است.
+تختی قله‌های شکل ۱۶ با محدودیت دامنه توضیح داده می‌شود.
+
+چگالی طیفی نویز خروجی در \(10\,\mathrm{kHz}\) در شبیه‌سازی از \(3.287\) به
+\(0.288\,\mathrm{\mu V}/\sqrt{\mathrm{Hz}}\) افت کرده است. مقدار ارجاع‌شده به ورودی
+در هر دو حالت حدود \(1.51\,\mathrm{nV}/\sqrt{\mathrm{Hz}}\) است.
+کاهش نویز خروجی عمدتاً همراه با کاهش بهره رخ داده است. سنجش \lr{CMRR}
+به ورودی تفاضلی نیاز دارد و ورودی این مدار تک‌سر است.
+
+\tabletitle{۴}{خلاصهٔ کمیت‌های مدار در سه حالت}
+{\small\centering
+\begin{tabular}{cccc}
+\toprule
+فیدبک \(10\,\mathrm{k}\Omega\) & فیدبک \(220\,\Omega\) & بدون فیدبک & کمیت \\
+\midrule
+\(190.58\) & \(5.546\) & \(2172.98\) & \(A_v\;(\mathrm{V/V})\) \\
+\(14.80\) & \(17.56\) & \(5.44\) & \(R_{\mathrm{in}}\;(\mathrm{k}\Omega)\) \\
+\(185.15\) & \(4.96\) & \(2117.5\) & \(R_{\mathrm{out}}\;(\Omega)\) \\
+\(5.129\) & ثبت نشده & \(0.440\) & \(f_H\;(\mathrm{MHz})\) \\
+\(5.991\) & ثبت نشده & \(1.784\) & سوئینگ با \(\mathrm{THD}\leq1\%\;(\mathrm{V_{pp}})\) \\
+\bottomrule
+\end{tabular}\par}
+{\footnotesize\color{muted}
+دو ستونِ بدون فیدبک و \(10\,\mathrm{k}\Omega\) از شبیه‌سازی پیش‌گزارش و
+ستون \(220\,\Omega\) از محاسبهٔ میان‌باندِ جدول ۲ آمده‌اند.\par}
+
+\end{document}
